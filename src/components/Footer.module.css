@@ -1,0 +1,75 @@
+.footer {
+  background: var(--ink);
+  color: var(--off-white);
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 2.35rem;
+  padding-block: 3.75rem 3rem;
+}
+.footer h2 {
+  margin-bottom: 1rem;
+  font-family: var(--sans);
+  font-size: .875rem;
+  font-weight: 620;
+  line-height: 1.5;
+}
+.footer p, .footer li, .about {
+  font-size: .875rem;
+  line-height: 1.65;
+}
+.footer p, .footer li, .about, .base {
+  color: var(--beige);
+}
+.footer li + li {
+  margin-top: .48rem;
+}
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.footer a:focus-visible {
+  outline-color: var(--rose);
+}
+.brand {
+  display: inline-block;
+  font: 600 2.3rem/1 var(--serif);
+  letter-spacing: -.055em;
+  margin-bottom: .8rem;
+}
+.identity p {
+  max-width: 15rem;
+}
+.about {
+  display: inline-flex;
+  margin-top: .55rem;
+}
+.base {
+  display: flex;
+  justify-content: space-between;
+  gap: .65rem;
+  border-top: 1px solid #faf8f536;
+  padding-block: 1.2rem;
+}
+.base small {
+  font-size: .75rem;
+}
+
+@media (max-width: 56rem) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 35rem) {
+  .columns {
+    gap: 1.75rem 1rem;
+    padding-block: 2.7rem 2rem;
+  }
+  .identity {
+    grid-column: 1 / -1;
+  }
+  .base {
+    flex-wrap: wrap;
+  }
+}

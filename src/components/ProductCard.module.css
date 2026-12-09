@@ -1,0 +1,65 @@
+.card {
+  min-width: 0;
+}
+.link {
+  display: block;
+}
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--beige);
+  overflow: hidden;
+}
+.media img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s var(--ease);
+}
+.link:hover .media img {
+  transform: scale(1.045);
+}
+.link:hover h3 {
+  color: var(--accent);
+}
+.badges {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  right: .75rem;
+  display: flex;
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+.badges span {
+  padding: .3rem .48rem;
+  background: var(--off-white);
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.badges .discount {
+  background: var(--rose);
+}
+.info {
+  padding-top: .85rem;
+}
+.info h3 {
+  font-size: clamp(1.32rem, 2.1vw, 1.78rem);
+  line-height: 1.04;
+  margin-block: .32rem .48rem;
+  transition: color .2s;
+}
+.category {
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+@media (max-width: 35rem) {
+  .badges {
+    inset: .5rem .5rem auto;
+  }
+  .badges span {
+    padding: .23rem .38rem;
+  }
+}

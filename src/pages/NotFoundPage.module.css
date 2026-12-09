@@ -1,0 +1,16 @@
+.page {
+  min-height: 26rem;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.2rem;
+  text-align: center;
+  padding-block: 3rem;
+}
+.page h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  letter-spacing: -.04em;
+}
+.page p {
+  color: var(--muted);
+}

@@ -1,0 +1,235 @@
+.hero {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  min-height: clamp(29rem, 37.5vw, 36rem);
+  background: var(--beige);
+}
+.heroContent {
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  padding: 3.2rem 2.5rem 3.5rem max(var(--gutter), (100vw - var(--content)) / 2);
+}
+.heroKicker {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--accent);
+}
+.heroKicker::before {
+  content: '';
+  display: block;
+  width: 1.65rem;
+  height: 1px;
+  background: var(--brown);
+}
+.hero h1 {
+  margin-block: 1.18rem 1.4rem;
+  font-size: clamp(4.2rem, 7.15vw, 7.5rem);
+  line-height: .89;
+  letter-spacing: -.064em;
+}
+.hero h1 em {
+  font-weight: 500;
+  color: var(--accent);
+}
+.heroDescription {
+  max-width: 23rem;
+  margin-block: .25rem 1.75rem;
+  color: var(--muted);
+}
+.heroVisual {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--rose);
+}
+.heroVisual img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+.section {
+  margin-top: var(--section-space);
+}
+.hero + .section {
+  margin-top: clamp(3.5rem, 5.2vw, 5.5rem);
+}
+.centerHeading {
+  text-align: center;
+  margin-bottom: 1.95rem;
+}
+.sectionHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .9rem 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+.centerHeading h2, .sectionHeading h2, .collection h2 {
+  font-size: clamp(2.65rem, 4.45vw, 4.25rem);
+  letter-spacing: -.047em;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.375rem;
+}
+.category {
+  position: relative;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 4 / 4.65;
+  overflow: hidden;
+  background: var(--beige);
+  color: var(--white);
+}
+.category::after {
+  position: absolute;
+  inset: 30% 0 0;
+  content: '';
+  background: linear-gradient(transparent, #292522cf);
+  pointer-events: none;
+}
+.category img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s var(--ease);
+}
+.category span {
+  z-index: 1;
+  position: relative;
+  padding: 1rem clamp(.7rem, 2vw, 1.5rem);
+  font: 550 clamp(1.42rem, 2.5vw, 2.2rem)/1.05 var(--serif);
+}
+.category:hover img {
+  transform: scale(1.05);
+}
+.category:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.collection {
+  display: grid;
+  grid-template-columns: 1.26fr 1fr;
+  background: var(--beige);
+}
+.collectionPhoto {
+  min-width: 0;
+  min-height: 24rem;
+  position: relative;
+  overflow: hidden;
+}
+.collectionPhoto img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+.collectionText {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  padding: clamp(2rem, 5.4vw, 5rem);
+}
+.collectionText h2 em {
+  color: var(--accent);
+}
+.collectionText p:not(:first-child) {
+  color: var(--muted);
+  max-width: 25rem;
+}
+.collectionText .eyebrow {
+  color: var(--accent);
+}
+.benefits {
+  margin-top: var(--section-space);
+  background: var(--beige);
+}
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: 2.8rem;
+}
+.benefit {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  text-align: center;
+  padding-inline: 1rem;
+}
+.benefit + .benefit {
+  border-left: 1px solid #c9b9ad;
+}
+.benefit svg {
+  margin-bottom: .15rem;
+  color: var(--accent);
+}
+.benefit h2 {
+  font-size: 1.75rem;
+}
+.benefit p {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+@media (max-width: 56rem) {
+  .heroContent {
+    padding-inline: var(--gutter) 1.4rem;
+  }
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 42rem) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .heroContent {
+    padding: 2.4rem var(--gutter) 2.65rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.75rem, 12vw, 5.5rem);
+    margin-block: .96rem 1.15rem;
+  }
+  .heroDescription {
+    margin-block: .05rem 1.3rem;
+  }
+  .heroVisual {
+    min-height: 0;
+    aspect-ratio: 1.36;
+  }
+  .collection {
+    grid-template-columns: 1fr;
+  }
+  .collectionPhoto {
+    min-height: 0;
+    aspect-ratio: 1.45;
+  }
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+    padding-block: .6rem;
+  }
+  .benefit {
+    padding: 1.25rem .5rem;
+  }
+  .benefit + .benefit {
+    border-left: 0;
+    border-top: 1px solid #c9b9ad;
+  }
+}
+@media (max-width: 35rem) {
+  .categories {
+    gap: .875rem;
+  }
+  .sectionHeading {
+    gap: .3rem .9rem;
+  }
+}

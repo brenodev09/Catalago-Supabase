@@ -1,0 +1,21 @@
+.price, .salePrice {
+  font-weight: 600;
+}
+.price, .prices {
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.prices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .55rem;
+  row-gap: .2rem;
+}
+.originalPrice {
+  color: var(--muted);
+  font-size: .9em;
+}
+.salePrice {
+  color: var(--accent);
+}

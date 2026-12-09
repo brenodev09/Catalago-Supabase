@@ -1,0 +1,58 @@
+export const products = [
+  {
+    id: 'vestido-celine', name: 'Vestido Satin Céline', categoryId: 'vestidos',
+    collectionId: 'essencia', imageId: 'dress-satin', colorId: 'rose',
+    price: 46900, salePrice: 37900, featured: true, isNew: true, release: 8,
+    description: 'Cetim fluido, alças finas e decote drapeado. O brilho suave do tecido acompanha o movimento da peça.',
+    material: '97% poliéster, 3% elastano',
+  },
+  {
+    id: 'blazer-laurent', name: 'Blazer Laurent', categoryId: 'alfaiataria',
+    collectionId: 'essencia', imageId: 'blazer', colorId: 'cafe',
+    price: 58900, featured: true, isNew: true, release: 7,
+    description: 'Alfaiataria de linhas amplas, com ombros estruturados e lapela clássica. Use sobre uma camisa leve ou com a calça de cintura alta.',
+    material: '68% viscose, 32% poliéster',
+  },
+  {
+    id: 'camisa-claire', name: 'Camisa Claire', categoryId: 'blusas',
+    collectionId: 'essencia', imageId: 'shirt', colorId: 'marfim',
+    price: 28900, featured: true, isNew: false, release: 2,
+    description: 'Camisa de algodão com abotoamento frontal, punhos longos e caimento solto.',
+    material: '100% algodão',
+  },
+  {
+    id: 'calca-margot', name: 'Calça Margot', categoryId: 'calcas-saias',
+    collectionId: 'essencia', imageId: 'trousers', colorId: 'areia',
+    price: 35900, featured: true, isNew: false, release: 1,
+    description: 'Cintura alta, pregas frontais e pernas levemente afuniladas. A trama encorpada mantém o desenho da alfaiataria.',
+    material: '55% linho, 45% viscose',
+  },
+  {
+    id: 'vestido-noemie', name: 'Vestido Noémie', categoryId: 'vestidos',
+    collectionId: null, imageId: 'dress-midi', colorId: 'preto',
+    price: 54900, salePrice: 43900, featured: false, isNew: true, release: 6,
+    description: 'Vestido tomara que caia com laço escultural e fenda. O tecido encorpado valoriza o volume do laço.',
+    material: '95% poliéster, 5% elastano',
+  },
+  {
+    id: 'trench-adele', name: 'Trench Adèle', categoryId: 'alfaiataria',
+    collectionId: null, imageId: 'coat', colorId: 'areia',
+    price: 64900, featured: false, isNew: false, release: 4,
+    description: 'Trench coat em tom de areia com ombreiras discretas, cinto removível e fechamento duplo.',
+    material: '100% algodão',
+  },
+  {
+    id: 'blusa-ines', name: 'Blusa Inès', categoryId: 'blusas',
+    collectionId: 'essencia', imageId: 'blouse', colorId: 'marfim',
+    price: 24900, featured: false, isNew: true, release: 5,
+    description: 'Blusa de decote aberto e mangas volumosas, com tecido leve e textura delicada.',
+    material: '85% viscose, 15% linho',
+  },
+  {
+    id: 'saia-louise', name: 'Saia Louise', categoryId: 'calcas-saias',
+    collectionId: 'essencia', imageId: 'skirt', colorId: 'areia',
+    price: 32900, salePrice: 27900, featured: false, isNew: false, release: 3,
+    description: 'Saia midi de corte reto, com cintura marcada e fenda para facilitar o movimento.',
+    material: '60% linho, 40% algodão',
+  },
+];

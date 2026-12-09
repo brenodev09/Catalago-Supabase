@@ -1,0 +1,114 @@
+.filters {
+  align-self: start;
+  min-width: 0;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.header h2 {
+  font-size: 1.78rem;
+  white-space: nowrap;
+}
+.clear {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  padding: .15rem 0;
+  font-size: .75rem;
+  text-underline-offset: .24em;
+  text-decoration: underline;
+}
+.group {
+  min-width: 0;
+  padding: 0 0 1.12rem;
+  margin: 0 0 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.group legend {
+  padding: 0;
+  margin-bottom: .48rem;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.group button {
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: .875rem;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+.category, .color, .range {
+  display: grid;
+  justify-items: start;
+}
+.category button, .color button, .range button {
+  display: flex;
+  gap: .58rem;
+  align-items: center;
+  min-height: 2.125rem;
+  padding: .15rem 0;
+  color: var(--muted);
+  text-align: left;
+}
+.category button:hover, .color button:hover, .range button:hover,
+.category button[aria-pressed='true'], .color button[aria-pressed='true'], .range button[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .26em;
+}
+.group button[aria-pressed='true'] {
+  font-weight: 650;
+}
+.swatch {
+  height: .875rem;
+  width: .875rem;
+  flex: 0 0 auto;
+  border: 1px solid #29252238;
+  border-radius: 50%;
+}
+.size {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+.size button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: .1rem .34rem;
+  border-color: var(--line);
+}
+.size button:hover {
+  border-color: var(--ink);
+}
+.size button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+.done {
+  display: none;
+}
+
+@media (max-width: 51rem) {
+  .filters {
+    display: none;
+    padding: 1.15rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+  .filters[data-open='true'] {
+    display: block;
+  }
+  .group button {
+    min-height: 2.5rem;
+  }
+  .done {
+    display: flex;
+  }
+}

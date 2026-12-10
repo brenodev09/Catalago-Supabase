@@ -25,12 +25,15 @@
 
 .hex { color: var(--muted); font-size: .8125rem; }
 
-.colorEditor { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; align-items: end; gap: .45rem; }
+.colorEditor { display: grid; grid-template-columns: minmax(0, 1fr) 3.25rem; align-items: end; gap: .55rem; }
+
+.colorEditor input.hexInput { font-family: monospace; letter-spacing: .06em; }
 
 .colorEditor input[type='color'] {
   min-width: 0;
   width: 100%;
   min-height: 2.55rem;
+  padding: .2rem;
   border: 1px solid var(--admin-border);
   border-radius: .38rem;
   background: var(--admin-surface);

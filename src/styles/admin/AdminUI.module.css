@@ -297,6 +297,7 @@
 .empty a, .empty button { margin-top: .3rem; }
 
 .dialog {
+  --dialog-backdrop-opacity: .54;
   width: min(29rem, calc(100% - 1.5rem));
   max-height: calc(100dvh - 1.5rem);
   padding: 0;
@@ -308,7 +309,7 @@
   font: 400 .875rem/1.55 var(--sans);
 }
 
-.dialog::backdrop { background: #29252270; }
+.dialog::backdrop { background: rgb(41 37 34 / var(--dialog-backdrop-opacity, .54)); }
 
 .dialogPanel {
   padding: 1.15rem;
@@ -324,6 +325,44 @@
 .dialogDescription { margin: .48rem 0 .75rem; color: var(--muted); }
 
 .dialogActions { justify-content: flex-end; margin-top: 1.15rem; }
+
+.dialog[data-editor] { width: min(32rem, calc(100% - 1.5rem)); }
+
+[data-editor] .dialogPanel {
+  padding: 0;
+  overflow: hidden;
+  border-radius: .65rem;
+}
+
+[data-editor] .dialogHeading {
+  justify-content: flex-start;
+  gap: .8rem;
+  padding: 1rem clamp(.9rem, 4vw, 1.5rem);
+  border-bottom: 1px solid var(--admin-border);
+  background: var(--admin-hover);
+}
+
+[data-editor] .dialogHeading h2 { font-size: 1.35rem; }
+[data-editor] .dialogHeading button { margin-inline-start: auto; }
+
+.dialogIcon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: .45rem;
+  background: var(--beige);
+  color: var(--accent);
+}
+
+[data-editor] form { padding: 1.15rem clamp(.9rem, 4vw, 1.5rem) 1.25rem; }
+
+[data-editor] .dialogActions {
+  margin-top: .3rem;
+  padding-top: .95rem;
+  border-top: 1px solid var(--admin-border);
+}
 
 .field {
   display: grid;

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Pencil, Plus, Power } from 'lucide-react';
+import { Palette, Pencil, Plus, Power, Ruler } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { useAdminData } from '../../contexts/AdminDataContext';
@@ -127,14 +127,14 @@ function AttributeEditor({ tab, item, onDismiss }) {
   const title = item ? `Editar ${tab.item}` : isColor ? 'Nova cor' : 'Novo tamanho';
 
   return (
-    <AdminModal title={title} onDismiss={onDismiss}>
+    <AdminModal title={title} icon={isColor ? Palette : Ruler} onDismiss={onDismiss}>
       {(close) => (
         <form className={form.fieldStack} onSubmit={(event) => save(event, close)}>
           <label className={ui.field}>Nome<input required value={name} onChange={(event) => setName(event.target.value)} /></label>
           {isColor ? (
             <div className={styles.colorEditor}>
               <label className={ui.field}>Código hexadecimal
-                <input required value={hex} maxLength={7} onChange={(event) => setHex(event.target.value.toUpperCase())} />
+                <input className={styles.hexInput} required value={hex} maxLength={7} onChange={(event) => setHex(event.target.value.toUpperCase())} />
               </label>
               <input type="color" aria-label="Selecionar cor" value={hexPattern.test(hex) ? hex.toLowerCase() : '#d4b5ae'}
                 onChange={(event) => setHex(event.target.value.toUpperCase())} />
@@ -144,7 +144,7 @@ function AttributeEditor({ tab, item, onDismiss }) {
               <input type="number" min="1" step="1" required value={order} onChange={(event) => setOrder(event.target.value)} />
             </label>
           )}
-          <label className={form.checkLabel}><input type="checkbox" checked={active} onChange={(event) => setActive(event.target.checked)} /> Atributo ativo</label>
+          <label className={form.editorStatus}>{isColor ? 'Cor ativa' : 'Tamanho ativo'}<input type="checkbox" role="switch" checked={active} onChange={(event) => setActive(event.target.checked)} /></label>
           {error && <p role="alert" className={ui.formError}>{error}</p>}
           <div className={ui.dialogActions}>
             <button className={ui.secondary} type="button" onClick={close}>Cancelar</button>

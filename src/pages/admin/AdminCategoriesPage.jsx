@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pencil, Plus, Power } from 'lucide-react';
+import { Image, Pencil, Plus, Power, Shapes } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useAdminData } from '../../contexts/AdminDataContext';
 import AdminModal from '../../components/admin/AdminModal';
@@ -93,13 +93,20 @@ function CategoryEditor({ category, onDismiss }) {
   }
 
   return (
-    <AdminModal title={category ? 'Editar categoria' : 'Nova categoria'} onDismiss={onDismiss}>
+    <AdminModal title={category ? 'Editar categoria' : 'Nova categoria'} icon={Shapes} onDismiss={onDismiss}>
       {(close) => (
         <form onSubmit={(event) => save(event, close)} className={form.fieldStack}>
           <label className={ui.field}>Nome da categoria<input required value={name} onChange={(event) => setName(event.target.value)} /></label>
-          {image.src && <img className={form.uploadThumb} src={image.src} alt="Prévia da categoria" style={{ objectPosition: image.position }} />}
-          <ImageInput label={image.src ? 'Trocar imagem' : 'Selecionar imagem'} onPendingChange={setPending} onImages={([file]) => setImage({ src: file.src })} />
-          <label className={form.checkLabel}><input type="checkbox" checked={active} onChange={(event) => setActive(event.target.checked)} /> Categoria ativa</label>
+          <div className={form.categoryMedia}>
+            <div className={form.categoryPreview}>
+              {image.src ? <img src={image.src} alt="Prévia da categoria" /> : <Image size={25} strokeWidth={1.5} aria-label="Categoria sem imagem" />}
+            </div>
+            <div className={form.categoryMediaActions}>
+              <strong>Imagem da categoria</strong>
+              <ImageInput label={image.src ? 'Trocar imagem' : 'Selecionar imagem'} onPendingChange={setPending} onImages={([file]) => setImage({ src: file.src })} />
+            </div>
+          </div>
+          <label className={form.editorStatus}>Categoria ativa<input type="checkbox" role="switch" checked={active} onChange={(event) => setActive(event.target.checked)} /></label>
           {error && <p className={ui.formError} role="alert">{error}</p>}
           <div className={ui.dialogActions}>
             <button type="button" className={ui.secondary} onClick={close}>Cancelar</button>

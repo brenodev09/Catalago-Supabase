@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { AlertTriangle, CircleOff, PackageCheck, PencilLine } from 'lucide-react';
+import { AlertTriangle, ChevronDown, CircleOff, PackageCheck, PencilLine } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useAdminData } from '../../contexts/AdminDataContext';
 import AdminModal from '../../components/admin/AdminModal';
 import DataTable, { usePagination } from '../../components/admin/DataTable';
 import { EntityCell, PageHeading, RowAction, SearchInput, SelectFilter, StatusBadge, Swatch } from '../../components/admin/AdminUI';
 import { lowStockLimit } from '../../mocks/admin';
-import { stockLabels, stockStatus } from '../../utils/admin';
+import { groupByProduct, stockLabels, stockStatus } from '../../utils/admin';
 import { normalizeSearch } from '../../utils/catalog';
 import ui from '../../styles/admin/AdminUI.module.css';
 import styles from '../../styles/admin/AdminStockPage.module.css';
@@ -15,15 +15,34 @@ export default function AdminStockPage() {
   const { variantRows, productRows, categories, updateRecord, notify } = useAdminData();
   const [params, setParams] = useSearchParams();
   const [adjusting, setAdjusting] = useState(null);
+  const [expansion, setExpansion] = useState(null);
   const search = params.get('q') ?? '';
   const category = params.get('categoria') ?? '';
   const status = params.get('status') ?? '';
   const query = normalizeSearch(search);
-  const rows = variantRows.filter(({ sku, product, stock }) =>
-    normalizeSearch(`${product.name} ${sku}`).includes(query) &&
-    (!category || product.categoryId === category) && (!status || stockStatus(stock) === status),
-  ).sort((a, b) => a.product.name.localeCompare(b.product.name, 'pt-BR'));
+  const byProduct = groupByProduct(variantRows);
+  const rows = productRows.filter((product) => !category || product.categoryId === category).flatMap((product) => {
+    const variations = byProduct.get(product.id) ?? [];
+    const nameMatches = normalizeSearch(product.name).includes(query);
+    const matching = variations.filter(({ sku, stock }) =>
+      (nameMatches || normalizeSearch(sku).includes(query)) && (!status || stockStatus(stock) === status),
+    );
+    if ((!nameMatches || status) && !matching.length) return [];
+
+    return [{
+      ...product,
+      variations,
+      matching,
+      skuSearch: !nameMatches,
+      lowCount: variations.filter(({ stock }) => stockStatus(stock) === 'low').length,
+      outCount: variations.filter(({ stock }) => stockStatus(stock) === 'out').length,
+    }];
+  }).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
   const pagination = usePagination(rows, 8);
+  const expansionContext = `${params.toString()}:${pagination.page}`;
+  const expandedId = expansion?.context === expansionContext
+    ? expansion.id
+    : pagination.rows.find(({ skuSearch }) => skuSearch)?.id;
   const metrics = [
     { label: 'Disponíveis', value: variantRows.filter(({ stock }) => stockStatus(stock) === 'available').length,
       note: `Variações com mais de ${lowStockLimit} unidades`, icon: PackageCheck, tone: 'available' },
@@ -41,8 +60,8 @@ export default function AdminStockPage() {
     pagination.setPage(1);
   }
 
-  const columns = [
-    { key: 'product', label: 'Produto', render: ({ product, sku }) => <EntityCell name={product.name} image={product.image} detail={sku} /> },
+  const variationColumns = [
+    { key: 'sku', label: 'SKU', render: ({ sku, highlighted }) => <span data-stock-match={highlighted || undefined}>{sku}</span> },
     { key: 'color', label: 'Cor', render: ({ color }) => <span className={ui.inline}><Swatch hex={color.hex} />{color.name}</span> },
     { key: 'size', label: 'Tamanho', render: ({ size }) => size.name },
     { key: 'stock', label: 'Unidades', render: ({ stock }) => <strong>{stock}</strong> },
@@ -52,6 +71,48 @@ export default function AdminStockPage() {
         onClick={() => setAdjusting(variant)} />
     ) },
   ];
+
+  const columns = [
+    { key: 'product', label: 'Produto', render: ({ name, image, category: productCategory }) => <EntityCell name={name} image={image} detail={productCategory?.name} /> },
+    { key: 'stock', label: 'Estoque total', render: ({ stock }) => <strong>{stock} un.</strong> },
+    { key: 'alerts', label: 'Alertas', render: ({ lowCount, outCount, variations }) => (
+      <div className={styles.alerts}>
+        {lowCount > 0 && <span>{lowCount} em estoque baixo</span>}
+        {outCount > 0 && <span>{outCount} {outCount === 1 ? 'esgotada' : 'esgotadas'}</span>}
+        {lowCount === 0 && outCount === 0 && <span>{variations.length ? 'Sem alertas' : 'Sem variações'}</span>}
+      </div>
+    ) },
+    { key: 'actions', label: 'Ações', render: ({ id, name, variations }) => {
+      if (!variations.length) return '—';
+      const open = id === expandedId;
+      const label = open ? 'Ocultar variações' : `Ver ${variations.length} ${variations.length === 1 ? 'variação' : 'variações'}`;
+      return (
+        <button className={`${ui.secondary} ${styles.disclosure}`} type="button" aria-expanded={open}
+          aria-controls={open ? `stock-variations-${id}` : undefined} aria-label={`${label} de ${name}`}
+          onClick={() => setExpansion({ context: expansionContext, id: open ? null : id })}>
+          {label}<ChevronDown size={16} aria-hidden="true" />
+        </button>
+      );
+    } },
+  ];
+
+  function renderVariations(product) {
+    if (product.id !== expandedId) return null;
+    const highlighting = Boolean(status || product.skuSearch);
+    const matchingIds = new Set(product.matching.map(({ id }) => id));
+    const details = product.variations.map((variant) => ({ ...variant, highlighted: highlighting && matchingIds.has(variant.id) }));
+    details.sort((a, b) => Number(b.highlighted) - Number(a.highlighted));
+
+    return (
+      <section id={`stock-variations-${product.id}`} className={`${ui.card} ${ui.tableCard} ${styles.variations}`} aria-labelledby={`stock-title-${product.id}`}>
+        <div className={styles.variationsHeading}>
+          <h2 id={`stock-title-${product.id}`}>Variações de {product.name}</h2>
+          {highlighting && <span>{product.matching.length} de {details.length} {details.length === 1 ? 'variação' : 'variações'} em destaque</span>}
+        </div>
+        <DataTable columns={variationColumns} rows={details} caption={`Variações de ${product.name}`} />
+      </section>
+    );
+  }
 
   return (
     <>
@@ -64,7 +125,7 @@ export default function AdminStockPage() {
           </div>
         ))}
       </section>
-      <section className={`${ui.card} ${ui.tableCard}`} aria-label="Variações em estoque">
+      <section className={`${ui.card} ${ui.tableCard}`} aria-label="Estoque por produto">
         <div className={ui.toolbar}>
           <SearchInput value={search} onChange={(value) => changeParam('q', value)} placeholder="Pesquisar por produto ou SKU" />
           <SelectFilter label="Categoria" value={category} onChange={(value) => changeParam('categoria', value)}>
@@ -76,7 +137,7 @@ export default function AdminStockPage() {
             {Object.entries(stockLabels).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
           </SelectFilter>
         </div>
-        <DataTable columns={columns} rows={pagination.rows} caption="Estoque por variação" pagination={pagination} emptyTitle="Nenhuma variação encontrada"
+        <DataTable columns={columns} rows={pagination.rows} caption="Estoque por produto" pagination={pagination} renderDetails={renderVariations} emptyTitle="Nenhum produto encontrado"
           emptyDescription="Ajuste a busca ou os filtros de estoque."
           onClear={search || category || status ? () => { setParams({}); pagination.setPage(1); } : undefined} />
       </section>

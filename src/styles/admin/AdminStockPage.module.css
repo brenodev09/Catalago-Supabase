@@ -27,6 +27,29 @@
 .icon[data-tone='low'] { background: #f5ead9; color: #8e632c; }
 .icon[data-tone='out'] { background: #f3e5e1; color: #95564e; }
 
+.alerts {
+  display: grid;
+  gap: .15rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.disclosure[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+.variationsHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  padding: .7rem .9rem;
+}
+
+.variationsHeading span { color: var(--muted); font-size: .8125rem; }
+.variations tr:has([data-stock-match]) { background: var(--admin-soft); }
+.variations [data-stock-match] { font-weight: 680; }
+.variations td:first-child { overflow-wrap: anywhere; }
+
 @media (max-width: 42rem) {
   .metrics { grid-template-columns: 1fr; }
 }

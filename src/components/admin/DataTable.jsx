@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { EmptyState } from './AdminUI';
 import styles from '../../styles/admin/AdminUI.module.css';
@@ -12,7 +12,7 @@ export function usePagination(rows, pageSize = 6) {
   return { page, pages, setPage, offset, total: rows.length, rows: rows.slice(offset, offset + pageSize) };
 }
 
-export default function DataTable({ columns, rows, caption, emptyTitle = 'Nenhum resultado', emptyDescription, onClear, pagination }) {
+export default function DataTable({ columns, rows, caption, emptyTitle = 'Nenhum resultado', emptyDescription, onClear, pagination, renderDetails }) {
   if (!rows.length) {
     return (
       <EmptyState title={emptyTitle} description={emptyDescription}>
@@ -30,16 +30,26 @@ export default function DataTable({ columns, rows, caption, emptyTitle = 'Nenhum
             <tr role="row">{columns.map(({ key, label }) => <th key={key} role="columnheader" scope="col">{label}</th>)}</tr>
           </thead>
           <tbody role="rowgroup">
-            {rows.map((row) => (
-              <tr key={row.id} role="row">
-                {columns.map(({ key, label, render }) => (
-                  <td key={key} role="cell" data-primary={key === columns[0].key}>
-                    <span className={styles.mobileLabel} aria-hidden="true">{label}</span>
-                    {render ? render(row) : row[key]}
-                  </td>
-                ))}
-              </tr>
-            ))}
+            {rows.map((row) => {
+              const details = renderDetails?.(row);
+              return (
+                <Fragment key={row.id}>
+                  <tr role="row">
+                    {columns.map(({ key, label, render }) => (
+                      <td key={key} role="cell" data-primary={key === columns[0].key}>
+                        <span className={styles.mobileLabel} aria-hidden="true">{label}</span>
+                        {render ? render(row) : row[key]}
+                      </td>
+                    ))}
+                  </tr>
+                  {details && (
+                    <tr role="row" className={styles.detailRow}>
+                      <td role="cell" colSpan={columns.length}>{details}</td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>

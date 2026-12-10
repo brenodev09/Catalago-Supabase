@@ -202,6 +202,7 @@
 .table tbody tr:hover { background: var(--admin-hover); }
 
 .table tbody tr.detailRow { background: var(--admin-hover); }
+.table tbody tr.detailRow > td { padding: 0; border: 0; }
 
 .mobileLabel { display: none; }
 
@@ -375,7 +376,7 @@
     overflow-wrap: anywhere;
   }
   .table td[data-primary='true'] { grid-column: 1 / -1; }
-  .table tbody tr.detailRow { display: block; }
+  .table tbody tr.detailRow { display: block; padding: 0; border: 0; }
   .table tbody tr.detailRow > td { display: block; }
   .table td[data-primary='true'] .mobileLabel { display: none; }
   .mobileLabel { display: block; color: var(--muted); font-size: .75rem; }

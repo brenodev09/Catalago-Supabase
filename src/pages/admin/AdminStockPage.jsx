@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
 import { AlertTriangle, ChevronDown, CircleOff, PackageCheck, PencilLine } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useAdminData } from '../../contexts/AdminDataContext';
@@ -16,6 +18,7 @@ export default function AdminStockPage() {
   const [params, setParams] = useSearchParams();
   const [adjusting, setAdjusting] = useState(null);
   const [expansion, setExpansion] = useState(null);
+  const [closing, setClosing] = useState(null);
   const search = params.get('q') ?? '';
   const category = params.get('categoria') ?? '';
   const status = params.get('status') ?? '';
@@ -61,7 +64,9 @@ export default function AdminStockPage() {
   }
 
   const variationColumns = [
-    { key: 'sku', label: 'SKU', render: ({ sku, highlighted }) => <span data-stock-match={highlighted || undefined}>{sku}</span> },
+    { key: 'sku', label: 'SKU', render: ({ sku, highlighted, product }) => (
+      <div data-stock-match={highlighted || undefined}><EntityCell name={sku} image={product.image} /></div>
+    ) },
     { key: 'color', label: 'Cor', render: ({ color }) => <span className={ui.inline}><Swatch hex={color.hex} />{color.name}</span> },
     { key: 'size', label: 'Tamanho', render: ({ size }) => size.name },
     { key: 'stock', label: 'Unidades', render: ({ stock }) => <strong>{stock}</strong> },
@@ -89,7 +94,10 @@ export default function AdminStockPage() {
       return (
         <button className={`${ui.secondary} ${styles.disclosure}`} type="button" aria-expanded={open}
           aria-controls={open ? `stock-variations-${id}` : undefined} aria-label={`${label} de ${name}`}
-          onClick={() => setExpansion({ context: expansionContext, id: open ? null : id })}>
+          onClick={() => {
+            setClosing(expandedId ? { context: expansionContext, id: expandedId } : null);
+            setExpansion({ context: expansionContext, id: open ? null : id });
+          }}>
           {label}<ChevronDown size={16} aria-hidden="true" />
         </button>
       );
@@ -97,20 +105,23 @@ export default function AdminStockPage() {
   ];
 
   function renderVariations(product) {
-    if (product.id !== expandedId) return null;
+    const open = product.id === expandedId;
+    if (!open && (closing?.context !== expansionContext || closing.id !== product.id)) return null;
     const highlighting = Boolean(status || product.skuSearch);
     const matchingIds = new Set(product.matching.map(({ id }) => id));
     const details = product.variations.map((variant) => ({ ...variant, highlighted: highlighting && matchingIds.has(variant.id) }));
     details.sort((a, b) => Number(b.highlighted) - Number(a.highlighted));
 
     return (
-      <section id={`stock-variations-${product.id}`} className={`${ui.card} ${ui.tableCard} ${styles.variations}`} aria-labelledby={`stock-title-${product.id}`}>
-        <div className={styles.variationsHeading}>
-          <h2 id={`stock-title-${product.id}`}>Variações de {product.name}</h2>
-          {highlighting && <span>{product.matching.length} de {details.length} {details.length === 1 ? 'variação' : 'variações'} em destaque</span>}
-        </div>
-        <DataTable columns={variationColumns} rows={details} caption={`Variações de ${product.name}`} />
-      </section>
+      <VariationTransition open={open} onClosed={() => setClosing((current) => current === closing ? null : current)}>
+        <section id={`stock-variations-${product.id}`} className={`${ui.card} ${ui.tableCard} ${styles.variations}`} aria-labelledby={`stock-title-${product.id}`}>
+          <div className={styles.variationsHeading}>
+            <h2 id={`stock-title-${product.id}`}>Variações de {product.name}</h2>
+            {highlighting && <span>{product.matching.length} de {details.length} {details.length === 1 ? 'variação' : 'variações'} em destaque</span>}
+          </div>
+          <DataTable columns={variationColumns} rows={details} caption={`Variações de ${product.name}`} />
+        </section>
+      </VariationTransition>
     );
   }
 
@@ -149,6 +160,29 @@ export default function AdminStockPage() {
       )}
     </>
   );
+}
+
+function VariationTransition({ open, onClosed, children }) {
+  const panel = useRef(null);
+
+  useGSAP(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (open) gsap.set(panel.current, { height: 'auto', opacity: 1 });
+      else onClosed();
+      return;
+    }
+
+    gsap.to(panel.current, {
+      height: open ? 'auto' : 0,
+      opacity: open ? 1 : 0,
+      duration: open ? .28 : .22,
+      ease: 'power2.out',
+      overwrite: true,
+      onComplete: open ? undefined : onClosed,
+    });
+  }, { scope: panel, dependencies: [open] });
+
+  return <div className={styles.variationTransition} ref={panel} inert={!open}>{children}</div>;
 }
 
 function StockEditor({ variant, onDismiss, onSave }) {

@@ -34,7 +34,16 @@
   font-size: .8125rem;
 }
 
+.disclosure svg { transition: transform .22s var(--ease); }
 .disclosure[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+.variationTransition {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.variations { margin: .7rem .9rem; }
 
 .variationsHeading {
   display: flex;
@@ -47,7 +56,6 @@
 
 .variationsHeading span { color: var(--muted); font-size: .8125rem; }
 .variations tr:has([data-stock-match]) { background: var(--admin-soft); }
-.variations [data-stock-match] { font-weight: 680; }
 .variations td:first-child { overflow-wrap: anywhere; }
 
 @media (max-width: 42rem) {

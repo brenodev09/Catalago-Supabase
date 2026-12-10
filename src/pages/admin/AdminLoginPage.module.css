@@ -1,0 +1,80 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  min-height: 100dvh;
+  background: var(--off-white);
+  font: 400 .9375rem/1.55 var(--sans);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 1.6rem clamp(1.2rem, 4vw, 3.6rem);
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: .5rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+
+.login {
+  width: min(100%, 25rem);
+  margin: auto;
+  padding-block: 2.4rem;
+}
+
+.brand { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.1rem; font-weight: 670; }
+
+.brand img { width: 2.8rem; height: 2.8rem; border-radius: .35rem; object-fit: contain; background: var(--beige); }
+
+.login h1 { margin-bottom: .55rem; font: 690 clamp(1.8rem, 3.75vw, 2.85rem)/1.1 var(--sans); letter-spacing: -.052em; }
+
+.login p { color: var(--muted); }
+
+.form { display: grid; gap: .9rem; margin-top: 1.55rem; }
+
+.form input { min-height: 2.8rem; }
+
+.form > button:first-of-type { width: 100%; margin-top: .4rem; }
+
+.password label { margin-bottom: .35rem; }
+
+.password > div { position: relative; }
+
+.password input {
+  width: 100%;
+  padding: .45rem 2.85rem .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .38rem;
+  background: var(--white);
+  font-size: .875rem;
+}
+
+.password button { position: absolute; inset: .24rem .24rem .24rem auto; }
+
+.demo {
+  justify-self: center;
+  padding: .2rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: .875rem;
+  text-underline-offset: .2em;
+  text-decoration: underline;
+}
+
+.photo { position: relative; min-height: 100%; background: var(--beige); }
+
+.photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+
+@media (max-width: 44rem) {
+  .page { grid-template-columns: 1fr; }
+  .photo { display: none; }
+}

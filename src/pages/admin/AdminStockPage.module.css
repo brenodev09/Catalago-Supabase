@@ -1,0 +1,32 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin-bottom: 1rem;
+}
+
+.metric {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+}
+
+.metric strong { display: block; font: 680 1.8rem/1.2 var(--sans); letter-spacing: -.05em; }
+.metric small { display: block; color: var(--muted); font-size: .75rem; }
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: .4rem;
+}
+
+.icon[data-tone='available'] { background: #e7eee2; color: #4c674e; }
+.icon[data-tone='low'] { background: #f5ead9; color: #8e632c; }
+.icon[data-tone='out'] { background: #f3e5e1; color: #95564e; }
+
+@media (max-width: 42rem) {
+  .metrics { grid-template-columns: 1fr; }
+}

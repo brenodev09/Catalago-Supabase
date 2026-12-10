@@ -184,6 +184,7 @@
 }
 
 .categoryPreview {
+  position: relative;
   display: grid;
   place-items: center;
   height: clamp(7.5rem, 24vh, 12rem);
@@ -192,7 +193,13 @@
   color: var(--muted);
 }
 
-.categoryPreview img { width: 100%; height: 100%; object-fit: contain; }
+.categoryPreview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .categoryMediaActions { display: grid; gap: .6rem; }
 .categoryMediaActions strong { font-weight: 620; }
 

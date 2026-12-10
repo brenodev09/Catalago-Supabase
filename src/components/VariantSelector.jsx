@@ -1,6 +1,6 @@
 import { colors } from '../mocks/colors';
 import { sizes } from '../mocks/sizes';
-import styles from './VariantSelector.module.css';
+import styles from '../styles/visitor/VariantSelector.module.css';
 
 export default function VariantSelector({ variants, colorId, sizeId, onColorChange, onSizeChange }) {
   const colorOptions = colors.filter((color) => variants.some((variant) => variant.colorId === color.id));

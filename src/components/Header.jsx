@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, Search, X } from 'lucide-react';
 import { store } from '../mocks/store';
 import Wordmark from './Wordmark';
-import styles from './Header.module.css';
+import styles from '../styles/visitor/Header.module.css';
 
 export default function Header() {
   const location = useLocation();

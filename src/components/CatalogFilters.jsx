@@ -1,7 +1,7 @@
 import { categories } from '../mocks/categories';
 import { colors } from '../mocks/colors';
 import { sizes } from '../mocks/sizes';
-import styles from './CatalogFilters.module.css';
+import styles from '../styles/visitor/CatalogFilters.module.css';
 
 export const priceRanges = [
   { id: 'ate-300', label: 'Até R$ 300', minimum: 0, maximum: 30000 },

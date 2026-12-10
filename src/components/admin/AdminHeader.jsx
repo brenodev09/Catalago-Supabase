@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronRight, LogOut, Menu, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { adminProfile } from '../../mocks/admin';
-import styles from '../../layouts/AdminLayout.module.css';
+import styles from '../../styles/admin/AdminLayout.module.css';
 
 export default function AdminHeader({ page, onMenu, mobileOpen }) {
   return (

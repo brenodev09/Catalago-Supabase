@@ -8,9 +8,9 @@ import DataTable from '../../components/admin/DataTable';
 import { PageHeading, RowAction, SearchInput, SelectFilter, StatusBadge, Swatch } from '../../components/admin/AdminUI';
 import { createAdminId } from '../../utils/admin';
 import { normalizeSearch } from '../../utils/catalog';
-import ui from '../../components/admin/AdminUI.module.css';
-import form from './AdminForms.module.css';
-import styles from './AdminAttributesPage.module.css';
+import ui from '../../styles/admin/AdminUI.module.css';
+import form from '../../styles/admin/AdminForms.module.css';
+import styles from '../../styles/admin/AdminAttributesPage.module.css';
 
 const tabs = [{ id: 'colors', label: 'Cores', item: 'cor' }, { id: 'sizes', label: 'Tamanhos', item: 'tamanho' }];
 const hexPattern = /^#[0-9a-f]{6}$/i;

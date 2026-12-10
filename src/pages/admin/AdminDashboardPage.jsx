@@ -9,8 +9,8 @@ import { EntityCell, PageHeading, StatusBadge } from '../../components/admin/Adm
 import { lowStockLimit } from '../../mocks/admin';
 import { stockLabels, stockStatus } from '../../utils/admin';
 import { formatPrice } from '../../utils/catalog';
-import ui from '../../components/admin/AdminUI.module.css';
-import styles from './AdminDashboardPage.module.css';
+import ui from '../../styles/admin/AdminUI.module.css';
+import styles from '../../styles/admin/AdminDashboardPage.module.css';
 
 const stockChartColors = { available: '#718471', low: '#b58146', out: '#bc7c75' };
 const categoryColors = ['#987b6c', '#b49484', '#d4b5ae', '#8d695a'];

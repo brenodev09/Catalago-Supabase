@@ -8,7 +8,7 @@ import { categories } from '../mocks/categories';
 import { images } from '../mocks/images';
 import { products } from '../mocks/products';
 import { store } from '../mocks/store';
-import styles from './HomePage.module.css';
+import styles from '../styles/visitor/HomePage.module.css';
 
 const benefitIcons = { curadoria: Gem, caimento: Ruler, atendimento: MessageCircle };
 const featured = products.filter((product) => product.featured);
@@ -48,7 +48,10 @@ export default function HomePage() {
           <p className={`eyebrow ${styles.heroKicker}`} data-entrance>Coleção {store.collection.name}</p>
           <h1 id="hero-title" tabIndex={-1} data-entrance>Elegância<br /><em>que fica.</em></h1>
           <p className={styles.heroDescription} data-entrance>Peças atemporais, texturas naturais e caimentos que acompanham você.</p>
-          <Link className="button" to={collectionHref} data-entrance>Explorar coleção</Link>
+          <div className={styles.heroActions} data-entrance>
+            <Link className="button" to={collectionHref}>Explorar coleção</Link>
+            <Link className={`button ${styles.adminButton}`} to="/admin">Painel administrativo</Link>
+          </div>
         </div>
         <div className={styles.heroVisual}>
           <img src={hero.src} alt={hero.alt} fetchPriority="high" data-hero-photo style={{ objectPosition: hero.position }} />

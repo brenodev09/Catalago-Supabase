@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { EmptyState } from './AdminUI';
-import styles from './AdminUI.module.css';
+import styles from '../../styles/admin/AdminUI.module.css';
 
 export function usePagination(rows, pageSize = 6) {
   const [requestedPage, setPage] = useState(1);

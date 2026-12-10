@@ -7,7 +7,7 @@ import AdminHeader from '../components/admin/AdminHeader';
 import Sidebar from '../components/admin/Sidebar';
 import { useAdminData } from '../contexts/AdminDataContext';
 import { adminPage } from '../routes/adminNavigation';
-import styles from './AdminLayout.module.css';
+import styles from '../styles/admin/AdminLayout.module.css';
 
 export default function AdminLayout() {
   const { pathname } = useLocation();

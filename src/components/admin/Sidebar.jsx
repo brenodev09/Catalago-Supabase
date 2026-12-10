@@ -2,7 +2,7 @@ import { ArrowUpRight, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAdminData } from '../../contexts/AdminDataContext';
 import { adminNavigation } from '../../routes/adminNavigation';
-import styles from '../../layouts/AdminLayout.module.css';
+import styles from '../../styles/admin/AdminLayout.module.css';
 
 export default function Sidebar({ collapsed = false, onToggle, onNavigate, mobile = false }) {
   const { settings } = useAdminData();

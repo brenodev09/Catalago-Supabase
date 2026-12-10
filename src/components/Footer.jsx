@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { store } from '../mocks/store';
 import { categories } from '../mocks/categories';
 import Wordmark from './Wordmark';
-import styles from './Footer.module.css';
+import styles from '../styles/visitor/Footer.module.css';
 
 export default function Footer() {
   return (

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { images } from '../mocks/images';
 import { categoryById } from '../utils/catalog';
 import ProductPrice from './ProductPrice';
-import styles from './ProductCard.module.css';
+import styles from '../styles/visitor/ProductCard.module.css';
 
 export default function ProductCard({ product }) {
   const { id, name, categoryId, imageId, isNew, price, salePrice } = product;

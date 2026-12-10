@@ -5,8 +5,8 @@ import { useAdminData } from '../../contexts/AdminDataContext';
 import { EmptyState, PageHeading, RowAction, Swatch } from '../../components/admin/AdminUI';
 import ImageInput from '../../components/admin/ImageInput';
 import { createAdminId } from '../../utils/admin';
-import ui from '../../components/admin/AdminUI.module.css';
-import styles from './AdminForms.module.css';
+import ui from '../../styles/admin/AdminUI.module.css';
+import styles from '../../styles/admin/AdminForms.module.css';
 
 const variantKey = (colorId, sizeId) => `${colorId}:${sizeId}`;
 

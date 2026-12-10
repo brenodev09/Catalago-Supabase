@@ -11,7 +11,7 @@ import AdminAttributesPage from '../pages/admin/AdminAttributesPage';
 import AdminStockPage from '../pages/admin/AdminStockPage';
 import AdminSettingsPage from '../pages/admin/AdminSettingsPage';
 import { EmptyState } from '../components/admin/AdminUI';
-import styles from '../components/admin/AdminUI.module.css';
+import styles from '../styles/admin/AdminUI.module.css';
 
 const AdminDashboardPage = lazy(() => import('../pages/admin/AdminDashboardPage'));
 

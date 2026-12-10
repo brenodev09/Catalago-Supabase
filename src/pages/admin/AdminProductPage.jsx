@@ -6,8 +6,8 @@ import DataTable, { usePagination } from '../../components/admin/DataTable';
 import { EmptyState, PageHeading, StatusBadge, Swatch } from '../../components/admin/AdminUI';
 import { formatPrice } from '../../utils/catalog';
 import { stockStatus } from '../../utils/admin';
-import ui from '../../components/admin/AdminUI.module.css';
-import styles from './AdminForms.module.css';
+import ui from '../../styles/admin/AdminUI.module.css';
+import styles from '../../styles/admin/AdminForms.module.css';
 
 export default function AdminProductPage() {
   const { productId } = useParams();

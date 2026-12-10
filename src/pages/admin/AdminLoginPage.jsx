@@ -4,8 +4,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAdminData } from '../../contexts/AdminDataContext';
 import { adminProfile, demoPassword } from '../../mocks/admin';
 import { images } from '../../mocks/images';
-import ui from '../../components/admin/AdminUI.module.css';
-import styles from './AdminLoginPage.module.css';
+import ui from '../../styles/admin/AdminUI.module.css';
+import styles from '../../styles/admin/AdminLoginPage.module.css';
 
 export default function AdminLoginPage() {
   const { settings } = useAdminData();

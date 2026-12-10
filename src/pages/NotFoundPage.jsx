@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { store } from '../mocks/store';
-import styles from './NotFoundPage.module.css';
+import styles from '../styles/visitor/NotFoundPage.module.css';
 
 export default function NotFoundPage({ product = false }) {
   const title = product ? 'Peça não encontrada' : 'Página não encontrada';

@@ -8,8 +8,8 @@ import { EntityCell, PageHeading, RowAction, SearchInput, SelectFilter, StatusBa
 import { lowStockLimit } from '../../mocks/admin';
 import { stockLabels, stockStatus } from '../../utils/admin';
 import { normalizeSearch } from '../../utils/catalog';
-import ui from '../../components/admin/AdminUI.module.css';
-import styles from './AdminStockPage.module.css';
+import ui from '../../styles/admin/AdminUI.module.css';
+import styles from '../../styles/admin/AdminStockPage.module.css';
 
 export default function AdminStockPage() {
   const { variantRows, productRows, categories, updateRecord, notify } = useAdminData();

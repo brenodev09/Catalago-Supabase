@@ -1,5 +1,5 @@
 import { formatPrice } from '../utils/catalog';
-import styles from './ProductPrice.module.css';
+import styles from '../styles/visitor/ProductPrice.module.css';
 
 export default function ProductPrice({ price, salePrice }) {
   if (salePrice == null) return <span className={styles.price}>{formatPrice(price)}</span>;

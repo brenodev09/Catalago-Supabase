@@ -1,7 +1,7 @@
 import { ImageOff, Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { stockLabels } from '../../utils/admin';
-import styles from './AdminUI.module.css';
+import styles from '../../styles/admin/AdminUI.module.css';
 
 export function PageHeading({ title, description, children }) {
   return (

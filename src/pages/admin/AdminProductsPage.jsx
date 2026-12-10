@@ -6,7 +6,7 @@ import DataTable, { usePagination } from '../../components/admin/DataTable';
 import { ConfirmAction } from '../../components/admin/AdminModal';
 import { EntityCell, PageHeading, RowAction, SearchInput, SelectFilter, StatusBadge } from '../../components/admin/AdminUI';
 import { effectivePrice, formatPrice, normalizeSearch } from '../../utils/catalog';
-import ui from '../../components/admin/AdminUI.module.css';
+import ui from '../../styles/admin/AdminUI.module.css';
 
 const productOrders = {
   recent: (a, b) => b.release - a.release,

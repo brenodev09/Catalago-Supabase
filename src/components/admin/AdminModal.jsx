@@ -2,7 +2,7 @@ import { useId, useLayoutEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import styles from './AdminUI.module.css';
+import styles from '../../styles/admin/AdminUI.module.css';
 
 export default function AdminModal({ title, description, onDismiss, children }) {
   const dialog = useRef(null);

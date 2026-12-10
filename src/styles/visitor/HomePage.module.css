@@ -38,6 +38,20 @@
   margin-block: .25rem 1.75rem;
   color: var(--muted);
 }
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.heroActions .adminButton {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--ink);
+}
+.heroActions .adminButton:hover {
+  background: var(--accent);
+  color: var(--off-white);
+}
 .heroVisual {
   position: relative;
   min-width: 0;

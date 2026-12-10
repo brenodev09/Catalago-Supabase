@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { ImagePlus } from 'lucide-react';
 import { readImageFiles } from '../../utils/admin';
-import styles from './AdminUI.module.css';
+import styles from '../../styles/admin/AdminUI.module.css';
 
 export default function ImageInput({ label, multiple = false, onImages, onPendingChange }) {
   const id = useId();

@@ -8,8 +8,8 @@ import ImageInput from '../../components/admin/ImageInput';
 import { EntityCell, PageHeading, RowAction, SearchInput, SelectFilter, StatusBadge } from '../../components/admin/AdminUI';
 import { createAdminId } from '../../utils/admin';
 import { normalizeSearch } from '../../utils/catalog';
-import ui from '../../components/admin/AdminUI.module.css';
-import form from './AdminForms.module.css';
+import ui from '../../styles/admin/AdminUI.module.css';
+import form from '../../styles/admin/AdminForms.module.css';
 
 export default function AdminCategoriesPage() {
   const { categories, products, updateRecord, notify } = useAdminData();

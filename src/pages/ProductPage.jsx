@@ -12,7 +12,7 @@ import { products } from '../mocks/products';
 import { sizes } from '../mocks/sizes';
 import { categoryById, colorById, effectivePrice, formatPrice, sizeById, variantsByProduct } from '../utils/catalog';
 import NotFoundPage from './NotFoundPage';
-import styles from './ProductPage.module.css';
+import styles from '../styles/visitor/ProductPage.module.css';
 
 export default function ProductPage() {
   const { productId } = useParams();

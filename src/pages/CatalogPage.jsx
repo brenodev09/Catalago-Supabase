@@ -8,7 +8,7 @@ import ProductCard from '../components/ProductCard';
 import { products } from '../mocks/products';
 import { store } from '../mocks/store';
 import { categoryById, colorById, effectivePrice, normalizeSearch, sizeById, variantsByProduct } from '../utils/catalog';
-import styles from './CatalogPage.module.css';
+import styles from '../styles/visitor/CatalogPage.module.css';
 
 const filterKeys = ['categoria', 'tamanho', 'cor', 'preco'];
 const rangesById = new Map(priceRanges.map((range) => [range.id, range]));

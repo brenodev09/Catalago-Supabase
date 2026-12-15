@@ -1,5 +1,5 @@
 
-import { supabase } from './supabase';
+import { supabase } from '../lib/supabase';
 
 // Consulta completa dos produtos
 const consultaProdutos = `

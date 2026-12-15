@@ -1,5 +1,5 @@
 
-import { supabase } from './supabase';
+import { supabase } from '../lib/supabase';
 
 // Listar todas as coleções ativas
 export async function listarColecoes() {

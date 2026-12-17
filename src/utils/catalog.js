@@ -20,5 +20,6 @@ const currencyFormatter = new Intl.NumberFormat(store.locale, {
 });
 
 export const formatPrice = (cents) => currencyFormatter.format(cents / 100);
+export const formatPriceAmount = (price) => currencyFormatter.format(price);
 export const effectivePrice = ({ salePrice, price }) => salePrice ?? price;
 export const normalizeSearch = (value) => value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');

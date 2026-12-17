@@ -1,28 +1,73 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Gem, MessageCircle, Ruler } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import ProductCard from '../components/ProductCard';
-import { categories } from '../mocks/categories';
 import { images } from '../mocks/images';
-import { products } from '../mocks/products';
-import { store } from '../mocks/store';
+import { listarCategorias } from '../services/categoriasService';
+import { listarColecoes } from '../services/colecoesService';
+import { buscarConfiguracoesLoja } from '../services/configuracoesService';
+import { listarLancamentos, listarProdutosDestaque } from '../services/produtosService';
 import styles from '../styles/visitor/HomePage.module.css';
 
 const benefitIcons = { curadoria: Gem, caimento: Ruler, atendimento: MessageCircle };
-const featured = products.filter((product) => product.featured);
-const arrivals = products.filter((product) => product.isNew).sort((a, b) => b.release - a.release);
-const collectionHref = `/catalogo?colecao=${store.collection.id}`;
+const benefits = [
+  { id: 'curadoria', title: 'Curadoria atemporal', description: 'Peças que combinam entre si e atravessam estações.' },
+  { id: 'caimento', title: 'Atenção ao caimento', description: 'Medidas e variações para escolher com confiança.' },
+  { id: 'atendimento', title: 'Atendimento próximo', description: 'Consulte tamanhos e monte seu pedido pelo WhatsApp.' },
+];
+const featuredCollectionSlug = 'elegance';
 
 export default function HomePage() {
   const scope = useRef(null);
+  const [featured, setFeatured] = useState([]);
+  const [arrivals, setArrivals] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [collections, setCollections] = useState([]);
+  const [settings, setSettings] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const hero = images.hero;
-  const collection = images[store.collection.imageId];
+  const collection = collections.find(({ slug }) => slug === featuredCollectionSlug);
+  const collectionHref = collection ? `/catalogo?colecao=${collection.id}` : '/catalogo';
+  const storeName = settings?.nome_loja || 'Maison Amélie';
 
   useEffect(() => {
-    document.title = `${store.name} — Moda feminina`;
+    let active = true;
+
+    async function loadHomeData() {
+      try {
+        const [featuredProducts, newProducts, activeCategories, activeCollections, storeSettings] = await Promise.all([
+          listarProdutosDestaque(),
+          listarLancamentos(),
+          listarCategorias(),
+          listarColecoes(),
+          buscarConfiguracoesLoja(),
+        ]);
+
+        if (!active) return;
+        setFeatured(featuredProducts);
+        setArrivals(newProducts);
+        setCategories(activeCategories);
+        setCollections(activeCollections);
+        setSettings(storeSettings);
+      } catch (loadError) {
+        if (!active) return;
+        console.error('Não foi possível carregar os dados da Home:', loadError);
+        setError(loadError instanceof Error ? loadError.message : 'Erro inesperado ao carregar a página.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    loadHomeData();
+    return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    document.title = `${storeName} — Moda feminina`;
+  }, [storeName]);
 
   useGSAP(() => {
     const motion = gsap.matchMedia();
@@ -43,13 +88,20 @@ export default function HomePage() {
 
   return (
     <div ref={scope}>
+      {loading && <p className="container" role="status">Carregando conteúdo…</p>}
+      {error && <p className="container" role="alert">Não foi possível carregar os dados da Home: {error}</p>}
+
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroContent}>
-          <p className={`eyebrow ${styles.heroKicker}`} data-entrance>Coleção {store.collection.name}</p>
+          <p className={`eyebrow ${styles.heroKicker}`} data-entrance>{collection ? `Coleção ${collection.nome}` : storeName}</p>
           <h1 id="hero-title" tabIndex={-1} data-entrance>Elegância<br /><em>que fica.</em></h1>
-          <p className={styles.heroDescription} data-entrance>Peças atemporais, texturas naturais e caimentos que acompanham você.</p>
+          <p className={styles.heroDescription} data-entrance>
+            {settings?.descricao || 'Peças atemporais, texturas naturais e caimentos que acompanham você.'}
+          </p>
           <div className={styles.heroActions} data-entrance>
-            <Link className="button" to={collectionHref}>Explorar coleção</Link>
+            <Link className="button" to={collection ? collectionHref : '/catalogo'}>
+              {collection ? 'Explorar coleção' : 'Explorar catálogo'}
+            </Link>
             <Link className={`button ${styles.adminButton}`} to="/admin">Painel administrativo</Link>
           </div>
         </div>
@@ -63,15 +115,12 @@ export default function HomePage() {
           <h2 id="categories-title">Explore por categoria</h2>
         </div>
         <div className={styles.categories} data-reveal>
-          {categories.map(({ id, name, imageId }) => {
-            const photo = images[imageId];
-            return (
-              <Link key={id} to={`/catalogo?categoria=${id}`} className={styles.category}>
-                <img src={photo.src} alt="" loading="lazy" decoding="async" style={{ objectPosition: photo.position }} />
-                <span>{name}</span>
-              </Link>
-            );
-          })}
+          {categories.map(({ id, nome, imagem_url }) => (
+            <Link key={id} to={`/catalogo?categoria=${id}`} className={styles.category}>
+              {imagem_url && <img src={imagem_url} alt="" loading="lazy" decoding="async" />}
+              <span>{nome}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -85,17 +134,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={`container ${styles.section} ${styles.collection}`} id="colecao" tabIndex={-1} aria-labelledby="collection-title" data-reveal>
-        <div className={styles.collectionPhoto}>
-          <img src={collection.src} alt={collection.alt} loading="lazy" decoding="async" style={{ objectPosition: collection.position }} />
-        </div>
-        <div className={styles.collectionText}>
-          <p className="eyebrow">{store.collection.season}</p>
-          <h2 id="collection-title">Em sua <em>essência.</em></h2>
-          <p>{store.collection.description}</p>
-          <Link className="text-link" to={collectionHref}>Conhecer a coleção</Link>
-        </div>
-      </section>
+      {collection && (
+        <section className={`container ${styles.section} ${styles.collection}`} id="colecao" tabIndex={-1} aria-labelledby="collection-title" data-reveal>
+          <div className={styles.collectionPhoto}>
+            <img src={collection.imagem_url || images.collection.src} alt={collection.nome} loading="lazy" decoding="async" />
+          </div>
+          <div className={styles.collectionText}>
+            <p className="eyebrow">Coleção em destaque</p>
+            <h2 id="collection-title">Conheça <em>{collection.nome}.</em></h2>
+            <p>{collection.descricao}</p>
+            <Link className="text-link" to={collectionHref}>Conhecer a coleção</Link>
+          </div>
+        </section>
+      )}
 
       <section className={`container ${styles.section}`} aria-labelledby="arrivals-title">
         <div className={styles.sectionHeading} data-reveal>
@@ -107,9 +158,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.benefits} id="sobre" tabIndex={-1} aria-label="Diferenciais da Maison Amélie">
+      <section className={styles.benefits} id="sobre" tabIndex={-1} aria-label={`Diferenciais da ${storeName}`}>
         <div className={`container ${styles.benefitsGrid}`}>
-          {store.benefits.map(({ id, title, description }) => {
+          {benefits.map(({ id, title, description }) => {
             const Icon = benefitIcons[id];
             return (
               <div key={id} className={styles.benefit}>

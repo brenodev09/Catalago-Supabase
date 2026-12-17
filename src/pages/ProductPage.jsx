@@ -88,7 +88,7 @@ function ProductDetails({ product }) {
         <section aria-labelledby="product-title" className={styles.info}>
           <p className={`eyebrow ${styles.category}`}>{category.name}</p>
           <h1 id="product-title" tabIndex={-1}>{product.name}</h1>
-          <div className={styles.price}><ProductPrice price={product.price} salePrice={product.salePrice} /></div>
+          <div className={styles.price}><ProductPrice price={product.price / 100} salePrice={product.salePrice == null ? null : product.salePrice / 100} /></div>
           <p className={styles.description}>{product.description}</p>
 
           <div className={styles.variants}>
